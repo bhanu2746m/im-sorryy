@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: "Segoe UI", sans-serif; }
+
+ body {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: #fff;
+  overflow-x: hidden;   /* only hide horizontal */
+}
+
+ .screen {
+  width: 100vw;
+  min-height: 100vh;     /* allow screen to grow */
+  display: none;
+  align-items: center;
+  justify-content: flex-start;  /* start from top */
+  text-align: center;
+  padding: 40px 20px;
+  overflow-y: auto;     /* allow scroll if content is big */
+}
+
+ .screen.active {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  h1 {
+    font-size: 64px;
+    margin-bottom: 20px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 22px;
+    max-width: 900px;
+    line-height: 1.7;
+    margin: 0 auto 30px;
+  }
+
+  button {
+    padding: 15px 40px;
+    font-size: 22px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: #ff2f59;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.08);
+    background: #ff1744;
+  }
+
+  .typing {
+    min-height: 120px;
+    font-size: 26px;
+  }
+
+  .gallery {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+ .photo {
+  width: 100%;
+  max-height: 70vh;        /* big but not overflow screen */
+  object-fit: contain;     /* show full image */
+  border-radius: 15px;
+  display: block;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+  /* Floating hearts */
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 8s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Screen 1 -->
+<div class="screen active" id="s1">
+  <h1>Hey…Bujjamma❤️</h1>
+  <p>I made something just for you nana Please open it slowly…🫰🏻</p>
+  <button onclick="nextScreen()">Open</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="s2">
+  <h1>I'm Really Sorry 💔</h1>
+  <p>These two words are small… but my feelings behind them are very big daa.</p>
+  <button onclick="nextScreen()">Next</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="s3">
+  <h2>From My Heart…</h2>
+  <div class="typing" id="typing"></div>
+  <button onclick="nextScreen()">Next</button>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen" id="s4">
+  <h2>Why You Matter So Much 💖</h2>
+  <p>
+    You are not just a part of my life. You are the reason my life feels special.
+    I know I hurt you, and that hurts me even more. I promise I will try harder,
+    listen better, and love you the way you truly deserve.
+  </p>
+  <button onclick="nextScreen()">Next</button>
+</div>
+
+<!-- Screen 5 -->
+<div class="screen" id="s5">
+  <h2>Our Memories 📸</h2>
+  <p>You can replace these with me again</p>
+  <div class="gallery">
+  <img src="https://i.ibb.co/vC98Qj6f/Whats-App-Image-2026-02-08-at-11-11-33-AM.jpg" class="photo" alt="Memory 1">
+</div>
+  <button onclick="nextScreen()">Next</button>
+</div>
+
+<!-- Screen 6 -->
+<div class="screen" id="s6">
+  <h1>Please Forgive Me 🤍</h1>
+  <p>
+   I don’t want to lose you. You mean so much more to me than you know.
+My life feels incomplete without you, and your smile is everything to me.
+I’m not asking because I did something wrong… I’m asking because I truly need you in my life.
+Please stay with me. Don’t leave me
+  </p>
+  <button onclick="forgive()">Forgive Me</button>
+  <p id="response" style="margin-top:20px; font-size:26px;"></p>
+</div>
+
+<script>
+  let current = 1;
+  const total = 6;
+
+  function nextScreen() {
+    document.getElementById("s" + current).classList.remove("active");
+    current++;
+    if (current <= total) {
+      document.getElementById("s" + current).classList.add("active");
+    }
+  }
+
+  // Typing effect
+  const text = "I never wanted to hurt you. I'm truly sorry for everything. You mean the world to me, and I miss your smile more than you can imagine. I hope one day you can forgive me… ❤️";
+  let i = 0;
+  const typingDiv = document.getElementById("typing");
+
+  function typeText() {
+    if (i < text.length) {
+      typingDiv.textContent += text.charAt(i);
+      i++;
+      setTimeout(typeText, 50);
+    }
+  }
+  typeText();
+
+  function forgive() {
+    document.getElementById("response").textContent = "Thank you… I promise I will be better ❤️";
+  }
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 24) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 12000);
+  }
+  setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
